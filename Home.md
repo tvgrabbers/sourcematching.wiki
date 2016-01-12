@@ -1,139 +1,154 @@
 #A description and syntax for the sourcematching.json file
+ * Dict-keywords always must be strings.  
+ * Quotes must be double quotes  
+ * Unless otherwise specified, all values are strings enclosed in double quotes.
+ * Group numbers and Source numbers are always integers. Unless they are dict-keywords.  
+
 ##Tables only used on configure
-###Name: source_channels  
+###source_channels  
+ Syntax: A dict of all the source numbers each containing a dict of all the chanids containing the ID for that source.  
  Since: 2.2.6  
- Syntax: A dict of all the source numbers each containing a dict of all the chanids containing the id for that source. All values should be strings  
- Description: This table creates the linking between the channels supplied on the various sources
+ Description: This table creates the linking between the channels supplied on the various sources. It should contain all the channels for that source as here also the chanid is defined. If a channel is missing a chanid is creating from the source number and the ID.
 
-###Name: channel_rename  
- Syntax:
+###channel_rename  
+ Syntax: A dict of chanids with their channel name.  
  Since: 2.2.6  
- Description: 
+ Description: Normally the channel name provided by the first source is used. This table can be used to override this naming.
 
-###Name: channel_groups  
- Syntax:
+###channel_groups  
+ Syntax: A dict of channel groups with their name.  
  Since: 2.2.6  
- Description: 
+ Description: These names are used as the group headers in the configuration file. 
 
-###Name: group_order  
- Syntax:
+###group_order  
+ Syntax: An ordered list of the group numbers  
  Since: 2.2.8  
- Description: 
+ Description: This is used by configure to order the groups. The first number should be 0 to place the active channels on top if `group_active_channels` is set to True. Both this table and the previous table are compared on every run. Any missing number in either one is added on the fly.
 
-###Name: channel_grouping  
- Syntax:
+###channel_grouping  
+ Syntax: A dict of all sources containing a dict of all channel groups each containing a list of IDs from that source.  
  Since: 2.2.6  
- Description: 
+ Description: Most of the time a channel group is provided by the source. These lists override these values.
 
-###Name: rtl_channellist  
- Syntax:
- Since: 2.2.6  
- Description: 
+###rtl_channellist  
+ Syntax: A dict of dicts, the keywords being the IDs of the channels provided by source 2. Each channel dict must contain the "name" keyword. Optional keywords are:
+   * group: integer
+   * icon: string
+   * icongrp: integer
+   * HD: TRUE/FALSE  
 
-###Name: virtual_channellist  
- Syntax:
- Since: 2.2.9  
- Description: 
+Since: 2.2.6  
+ Description: This table is used by configure to define the available channels for this source.
 
-###Name: logo_source_preference  
- Syntax:
+###virtual_channellist  
+ Syntax: A dict of dicts, the keywords being the IDs of the channels provided by source 11. Each channel dict must contain the "name" keyword. Optional keywords are:
+   * group: integer
+   * icon: string
+   * icongrp: integer
+   * HD: TRUE/FALSE  
+
+Since: 2.2.9  
+ Description: This table is used by configure to define the available channels for this source.
+
+###logo_source_preference  
+ Syntax: A list of logo source numbers  
  Since: 2.2.8  
- Description: 
+ Description: This list defines the order of preference for the available logo_providers. Most are linked to a channel source. 0, 1 and 4 are (semi) independent and defined through the following table. On configure the first logo_provider providing a logo is selected.
 
-###Name: logo_names  
- Syntax:
+###logo_names  
+ Syntax: A dict of chanids keywords containing a logo reference. This is a list of a logo_provider and a logo name, possibly also containing part of the url path and an extension.  
  Since: 2.2.6  
- Description: 
+ Description: On every run the logo_provider url and this logo name is concatenated to a full url. Historically no extensions were added to the logo name. For most providers this is always the same and is added on configure. As at least one provider has mixed extensions, future additions should also contain the extension.
 
 ##Tables used on both configure and regular runs
-###Name: data_version
+###data_version
  Syntax: A string containing the current data version  
  Since: 2.2.6  
  Description: This is compared to the value in the users configuration. If it is higher, the warning messages for the higher numbers will be placed in the log file
 
-###Name: warning_message_2/warning_message
+###warning_message_2/warning_message
  Syntax: A dict of version numbers each containing a list of strings/lines to be placed in the log for that version. Each line should be closed with a newline ('\n')  
  Since: 2.2.7/2.2.6  
  Description: 
 
-###Name: program_version  
+###program_version  
  Syntax: 
  Since: 2.2.6  
  Description: 
 
-###Name: version_message  
+###version_message  
  Syntax: 
  Since: 2.2.6  
  Description: 
 
-###Name: user_agents  
- Syntax:
+###user_agents  
+ Syntax:  
  Since: 2.2.6  
  Description: 
 
-###Name: active_sources  
- Syntax:
+###active_sources  
+ Syntax:  
  Since: 2.2.6  
  Description: 
 
-###Name: prime_source_order  
- Syntax:
+###prime_source_order  
+ Syntax:  
  Since: 2.2.6  
  Description: 
 
-###Name: prime_source  
- Syntax:
+###prime_source  
+ Syntax:  
  Since: 2.2.6  
  Description: 
 
-###Name: prime_source_groups  
- Syntax:
+###prime_source_groups  
+ Syntax:  
  Since: 2.2.6  
  Description: 
 
-###Name: empty_channels
- Syntax:
+###empty_channels
+ Syntax:  
  Since: 2.2.6  
  Description: 
 
-###Name: merge_into
- Syntax:
+###merge_into
+ Syntax:  
  Since: 2.2.8  
  Description: 
 
 ##Tables only used on regular runs
-###Name: combined_channels_2/combined_channels  
- Syntax: 
+###combined_channels_2/combined_channels  
+ Syntax:  
  Since: 2.2.8/2.2.6  
  Description: 
 
-###Name: groupslot_names
- Syntax:
+###groupslot_names
+ Syntax:  
  Since: 2.2.6  
  Description: 
 
-###Name: no_genric_matching
- Syntax:
+###no_genric_matching
+ Syntax:  
  Since: 2.2.8  
  Description: 
 
-###Name: coutrytrans
- Syntax:
+###coutrytrans
+ Syntax:  
  Since: 2.2.6  
  Description: 
 
-###Name: notitlesplit
- Syntax:
+###notitlesplit
+ Syntax:  
  Since: 2.2.6  
  Description: 
 
-###Name: ttvdb_aliasses
- Syntax:
+###ttvdb_aliasses
+ Syntax:  
  Since: 2.2.6  
  Description: 
 
-###Name: logo_provider
- Syntax:
+###logo_provider
+ Syntax:  
  Since: 2.2.6  
  Description: 
 
