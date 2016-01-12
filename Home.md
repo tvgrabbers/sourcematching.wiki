@@ -3,6 +3,7 @@
  * Quotes must be double quotes  
  * Unless otherwise specified, all values are strings enclosed in double quotes.
  * Group numbers and Source numbers are always integers. Unless they are dict-keywords.  
+ * On not backward compatible syntactical changes, a table is copied adding a version number. The old table is for backward compatibility kept for 2 to 3 months.
 
 ##Tables only used on configure
 ###source_channels  
