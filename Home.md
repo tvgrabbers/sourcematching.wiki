@@ -113,15 +113,23 @@ Since: 2.2.9
  Description: 
 
 ###merge_into
- Syntax:  
- Since: 2.2.8  
- Description: 
+ Syntax: A dict of chanid keywords containing a dict. The keywords are: 
+ * "chanid" string, the old chanid to be potentially used as alias
+ * "sources" a dict of sources and their IDS that are moved
+ * "date" a date string "yyyymmdd" being the date of addition
+ * "message" a string to be placed in the log
+
+Since: 2.2.8  
+ Description: This table is for changes on Channel/source combinations that can affect the chanids. If a source being moved into another source is found active, the new channel is aliased to the old one. 2 to 3 month after a new entry this will again be removed making the change definitive without the automatic aliasing.
 
 ##Tables only used on regular runs
 ###combined_channels_2/combined_channels  
- Syntax:  
- Since: 2.2.8/2.2.6  
- Description: 
+ Syntax: A dict of chanid keywords containing a list of other channels. These are all either dicts or strings, the latter implying the "chanid" keyword. Further optional keywords are:
+ * "start" a string containing a time "uu:mm"  
+ * "end" a string containing a time "uu:mm"  
+
+Since: 2.2.8/2.2.6  
+ Description: This contains a list of channels to be merged in to the keyworded chanid. Further values give restrictions on the merge.
 
 ###groupslot_names
  Syntax:  
