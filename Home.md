@@ -116,8 +116,8 @@ Since: 2.2.8
 ##Tables only used on regular runs
 ###combined_channels_2/combined_channels (dict)  
  Syntax: A dict of chanid keywords containing a list of other channels. These are all either dicts or strings, the latter implying the "chanid" keyword. Further optional keywords are:
- * "start" a string containing a time "uu:mm"  
- * "end" a string containing a time "uu:mm"  
+ * "start" a string containing a time "uu:mm". This should be in the CET_CEST timezone.
+ * "end" a string containing a time "uu:mm". This should be in the CET_CEST timezone.  
 
 Since: 2.2.8/2.2.6  
  Description: This contains a list of channels to be merged in to the keyworded chanid. Further values give restrictions on the merge.
